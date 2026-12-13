@@ -112,10 +112,10 @@ window.INVITE = {
 
       "wishes.title": "শুভেচ্ছা",
       "wishes": [
-        { "n": "ফারহানা", "t": "এভাবেই সারা জীবন হাসতে থেকো তোমরা দুজন!" },
-        { "n": "তানভীর", "t": "বিরিয়ানির জন্য এখনই প্রস্তুতি নিচ্ছি। অনেক অনেক ভালোবাসা।" },
-        { "n": "মিতু আপা", "t": "নতুন সংসার ভরে উঠুক সুখে আর শান্তিতে।" },
-        { "n": "রাকিব", "t": "ভাই, শেষমেশ তাহলে সত্যিই হচ্ছে! অভিনন্দন।" }
+        { "n": "আবির", "t": "এভাবেই সারা জীবন হাসতে থেকো তোমরা দুজন!" },
+        { "n": "বাশার", "t": "বিরিয়ানির জন্য এখনই প্রস্তুতি নিচ্ছি। অনেক অনেক ভালোবাসা।" },
+        { "n": "সম্রাট", "t": "নতুন সংসার ভরে উঠুক সুখে আর শান্তিতে।" },
+        { "n": "সময়", "t": "ভাই, শেষমেশ তাহলে সত্যিই হচ্ছে! অভিনন্দন।" }
       ],
 
       "end.title": "অপেক্ষায় রইলাম!",
@@ -207,10 +207,10 @@ window.INVITE = {
 
       "wishes.title": "Wishes",
       "wishes": [
-        { "n": "Farhana", "t": "Keep laughing like this forever, you two!" },
-        { "n": "Tanvir", "t": "Already getting ready for the biryani. Lots of love." },
-        { "n": "Mitu Apa", "t": "May your new home be full of joy and peace." },
-        { "n": "Rakib", "t": "Brother, so it's finally happening! Congratulations." }
+        { "n": "Abir", "t": "Keep laughing like this forever, you two!" },
+        { "n": "Bashar", "t": "Already getting ready for the biryani. Lots of love." },
+        { "n": "Samrat", "t": "May your new home be full of joy and peace." },
+        { "n": "Somoy", "t": "Brother, so it's finally happening! Congratulations." }
       ],
 
       "end.title": "See you there!",
