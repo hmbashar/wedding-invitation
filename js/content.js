@@ -39,14 +39,14 @@ window.INVITE = {
 
       "hero.eyebrow": "শুভ বিবাহ",
       "hero.title": "আমাদের বিয়ে!",
-      "hero.names": "আসিফ ও যূথী",
+      "hero.names": "আসিফ ও মিম",
       "hero.date": "১২ ফেব্রুয়ারি ২০২৭ · ঢাকা",
 
       "invite.kicker": "আমন্ত্রণ",
       "invite.l1": "জীবনের সবচেয়ে সুন্দর এই দিনে",
       "invite.l2": "আপনার উপস্থিতি আমাদের আনন্দকে",
       "invite.l3": "পূর্ণতা দেবে",
-      "invite.names": "আসিফ ও যূথী",
+      "invite.names": "আসিফ ও মিম",
       "invite.l4": "পরিবারের সবার সাথে আমরা আপনার অপেক্ষায় থাকব।",
 
       "count.title": "আর কিছুদিন বাকি",
@@ -120,9 +120,9 @@ window.INVITE = {
 
       "end.title": "অপেক্ষায় রইলাম!",
       "end.l1": "ভালোবাসা নিয়ে",
-      "end.names": "আসিফ ও যূথী",
+      "end.names": "আসিফ ও মিম",
 
-      "ics.title": "আসিফ ও যূথীর বিয়ে"
+      "ics.title": "আসিফ ও মিমর বিয়ে"
     },
 
     en: {
@@ -134,14 +134,14 @@ window.INVITE = {
 
       "hero.eyebrow": "Shubho Bibaho",
       "hero.title": "We're getting married!",
-      "hero.names": "Asif & Juthi",
+      "hero.names": "Asif & Mim",
       "hero.date": "12 February 2027 · Dhaka",
 
       "invite.kicker": "Invitation",
       "invite.l1": "On the most beautiful day of our lives",
       "invite.l2": "your presence will make our joy",
       "invite.l3": "complete",
-      "invite.names": "Asif & Juthi",
+      "invite.names": "Asif & Mim",
       "invite.l4": "Together with our families, we look forward to celebrating with you.",
 
       "count.title": "Not long now",
@@ -215,9 +215,9 @@ window.INVITE = {
 
       "end.title": "See you there!",
       "end.l1": "With love",
-      "end.names": "Asif & Juthi",
+      "end.names": "Asif & Mim",
 
-      "ics.title": "Asif & Juthi's Wedding"
+      "ics.title": "Asif & Mim's Wedding"
     }
   }
 };
