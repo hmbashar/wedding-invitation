@@ -199,6 +199,9 @@
     if (reduce || !window.gsap) return;
     $$(".event").forEach(function (el) {
       gsap.from(el, { opacity: 0, y: 40, duration: .8, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 85%", once: true } });
+      var a = $(".art-wrap", el);
+      gsap.from(a, { scale: .8, rotation: -3, duration: 1.1, ease: "elastic.out(1,.6)", scrollTrigger: { trigger: el, start: "top 80%", once: true } });
+      gsap.to(a, { y: -9, duration: 2.6 + Math.random(), ease: "sine.inOut", yoyo: true, repeat: -1 });
     });
   }
   function petalRain() {
@@ -234,7 +237,12 @@
     gsap.to("#ecg", { strokeDashoffset: 0, ease: "none", scrollTrigger: { trigger: "#pulse", start: "top 90%", end: "bottom 55%", scrub: true } });
     gsap.to("#pulseHeart", { scale: 1.25, transformOrigin: "50% 50%", yoyo: true, repeat: -1, duration: .5 });
     gsap.to("#endLine", { strokeDashoffset: 0, ease: "none", scrollTrigger: { trigger: "#end", start: "top 80%", end: "top 30%", scrub: true } });
-    $$(".art-wrap, .section-title, .prose, .polaroid, .wish, .form").forEach(function (el) {
+    $$(".art-wrap").forEach(function (el) {
+      if (el.closest(".event")) return;
+      gsap.from(el, { opacity: 0, scale: .82, y: 40, rotation: -2, duration: 1.1, ease: "elastic.out(1,.6)", scrollTrigger: { trigger: el, start: "top 88%", once: true } });
+      gsap.to(el, { y: -10, duration: 2.8, ease: "sine.inOut", yoyo: true, repeat: -1, delay: Math.random() });
+    });
+    $$(".section-title, .prose, .polaroid, .wish, .form").forEach(function (el) {
       if (el.closest(".event")) return;
       gsap.from(el, { opacity: 0, y: 34, duration: .8, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 88%", once: true } });
     });

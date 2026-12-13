@@ -17,6 +17,7 @@
   function pl(pts) { return pts.map(function (p) { return p[0] + "," + p[1]; }).join(" "); }
   function g(tr, inner, extra) { return '<g transform="' + tr + '"' + (extra ? " " + extra : "") + ">" + inner + "</g>"; }
   function at(x, y, inner, s, r) {
+    if (inner.indexOf("a-head") > -1) inner = '<g class="a-body" style="animation-delay:' + (-(x % 7) * 0.45).toFixed(2) + 's">' + inner + "</g>";
     return g("translate(" + x + " " + y + ")" + (r ? " rotate(" + r + ")" : "") + (s ? " scale(" + s + ")" : ""), inner);
   }
   function limb(pts, w, color) {
@@ -30,7 +31,8 @@
   function shadow(rx) { return '<ellipse cx="0" cy="351" rx="' + (rx || 44) + '" ry="6.5" fill="#5a1a2c" opacity=".10"/>'; }
 
   /* ---------- heads ---------- */
-  function eyesFor(mood, y) {
+  function eyesFor(mood, y) { return '<g class="a-eyes">' + eyesRaw(mood, y) + "</g>"; }
+  function eyesRaw(mood, y) {
     y = y || 103;
     var st = ' fill="none" stroke="' + HAIR + '" stroke-width="2.2" stroke-linecap="round"';
     if (mood === "laugh") return '<path d="M-14 ' + y + ' q5 -7 10 0 M4 ' + y + ' q5 -7 10 0"' + st + "/>";
@@ -108,7 +110,7 @@
   function head(kind, mood, o, x, y, tilt) {
     var inner = kind === "g" ? groomHead(mood, o) : brideHead(mood, o);
     var cy = kind === "g" ? 100 : 102;
-    return g("translate(" + (x || 0) + " " + (y || 0) + ") rotate(" + (tilt || 0) + " 0 " + (cy + 28) + ")", inner);
+    return '<g class="a-head" style="animation-delay:' + (-((x || 0) % 5) * 0.7).toFixed(2) + 's">' + g("translate(" + (x || 0) + " " + (y || 0) + ") rotate(" + (tilt || 0) + " 0 " + (cy + 28) + ")", inner) + "</g>";
   }
 
   /* ---------- standing bodies ---------- */
@@ -231,8 +233,8 @@
       '<ellipse cx="' + x + '" cy="' + (y - 2) + '" rx="17" ry="5.5" fill="#b8841f"/><ellipse cx="' + x + '" cy="' + (y - 3.4) + '" rx="14" ry="4" fill="' + (paste || "#f2b800") + '"/>';
   }
   function petals(list) {
-    return list.map(function (p) {
-      return '<ellipse cx="' + p[0] + '" cy="' + p[1] + '" rx="4.4" ry="3" fill="' + (p[2] || "#f08a1c") + '" transform="rotate(' + (p[3] || 0) + " " + p[0] + " " + p[1] + ')"/>';
+    return list.map(function (p, i) {
+      return '<ellipse class="a-petal" style="animation-delay:' + (-i * 0.55).toFixed(2) + 's" cx="' + p[0] + '" cy="' + p[1] + '" rx="4.4" ry="3" fill="' + (p[2] || "#f08a1c") + '" transform="rotate(' + (p[3] || 0) + " " + p[0] + " " + p[1] + ')"/>';
     }).join("");
   }
   function basket(x, y, w, h) {
@@ -432,6 +434,6 @@
     }
   };
 
-  var sprite = '<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>' + defs + "</defs></svg>";
+  var sprite = '<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>' + defs + "</defs><style>.a-body{transform-box:fill-box;transform-origin:50% 100%;animation:a-breathe 3.4s ease-in-out infinite}.a-head{transform-box:fill-box;transform-origin:50% 92%;animation:a-nod 4.6s ease-in-out infinite}.a-eyes{transform-box:fill-box;transform-origin:50% 50%;animation:a-blink 4.2s infinite}.a-petal{transform-box:fill-box;transform-origin:50% 50%;animation:a-petal 2.8s ease-in-out infinite}@keyframes a-breathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.008,1.018)}}@keyframes a-nod{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.8deg) translateY(1px)}}@keyframes a-blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}@keyframes a-petal{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(3px,-5px) rotate(40deg)}}@media (prefers-reduced-motion:reduce){.a-body,.a-head,.a-eyes,.a-petal{animation:none}}</style></svg>";
   document.body.insertAdjacentHTML("afterbegin", sprite);
 })();
