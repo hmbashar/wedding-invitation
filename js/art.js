@@ -415,7 +415,7 @@
     '<path d="M108 156 L128 160 L170 198 L146 198 L112 176Z" style="fill:var(--b-pallu)"/>' +
     limb([[158, 166], [186, 142], [194, 112]], 12, "var(--b-blouse)") + hand([194, 109], 6.5) +
     limb([[106, 168], [100, 188], [124, 196]], 11, "var(--b-blouse)") +
-    at(132, 62, head("b", "laugh", {}, 0, 0, 0), 0.9) +
+    at(132, 62, head("b", "smile", {}, 0, 0, 0), 0.9) +
     '<g><circle cx="116" cy="190" r="7" fill="#f6a9b8"/><circle cx="126" cy="184" r="6" fill="#fff6e8"/><circle cx="108" cy="182" r="6" fill="#e0bd68"/><path d="M116 196 L113 206" stroke="#4f7a3a" stroke-width="3"/></g>' +
     // bike frame
     '<path d="M216 206 L246 204 M246 204 L300 150 M300 150 L324 236 M246 204 L262 244 M262 244 L324 236" fill="none" stroke="#7a3a2a" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>' +
@@ -431,7 +431,7 @@
     '<path d="M254 136 Q272 150 288 140" fill="none" stroke="#e0bd68" stroke-width="2.4"/>' +
     limb([[284, 148], [304, 166], [312, 148]], 13, "var(--g-top)") + hand([312, 146], 6.2) +
     '<path d="M254 138 Q230 120 206 140 Q222 134 232 152 Q214 146 202 160 Q232 154 252 156Z" style="fill:var(--g-shawl)"/>' +
-    at(272, 30, head("g", "laugh", {}, 0, 0, 6), 0.86) +
+    at(272, 30, head("g", "smile", {}, 0, 0, 6), 0.86) +
     "</g>"];
 
   // peek heads for the envelope gate
