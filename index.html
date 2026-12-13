@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>রাহাত ও মিম — বিয়ের আমন্ত্রণ</title>
+  <title>অর্ণব ও নীলার বিয়ে</title>
   <meta name="description" content="Digital wedding invitation — static HTML, CSS and GSAP template.">
   <meta name="theme-color" content="#fbeef0">
   <link rel="preload" href="assets/fonts/tiro-bangla-bengali-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -11,98 +11,11 @@
   <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body class="is-locked">
 
-<!-- ============================================================
-     SVG library: couple (re-colourable through CSS variables),
-     corner ornament, small icons. All art is original.
-============================================================= -->
+<!-- Shared SVG defs: gold corner ornament + heart. Illustrations are injected by js/art.js -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
-    <!-- Couple. Outfit colours come from CSS vars set on the <svg> that <use>s it. -->
-    <g id="couple">
-      <ellipse cx="164" cy="352" rx="112" ry="7" fill="#5a1a2c" opacity=".10"/>
-
-      <!-- ===== GROOM ===== -->
-      <g>
-        <path d="M86 262 L82 346 L104 346 L108 292 L112 346 L134 346 L130 262 Z" fill="#fffaf0" stroke="#e2d2b4" stroke-width="1.5" stroke-linejoin="round"/>
-        <ellipse cx="93" cy="349" rx="14" ry="5" fill="#3a1d1f"/>
-        <ellipse cx="123" cy="349" rx="14" ry="5" fill="#3a1d1f"/>
-        <!-- panjabi -->
-        <path d="M80 142 Q108 128 136 142 L146 272 Q108 284 70 272 Z" style="fill:var(--g-top,#f3dfb9)"/>
-        <path d="M70 262 Q108 274 146 262 L146 272 Q108 284 70 272 Z" fill="#000" opacity=".07"/>
-        <path d="M80 144 L62 152 L56 236 L74 240 L86 176 Z" style="fill:var(--g-top,#f3dfb9)"/>
-        <path d="M136 144 L156 154 L172 214 L158 222 L132 178 Z" style="fill:var(--g-top,#f3dfb9)"/>
-        <path d="M56 232 L74 236" stroke="#000" opacity=".12" stroke-width="2"/>
-        <circle cx="65" cy="244" r="7.5" fill="#d9a47a"/>
-        <path d="M108 140 V234" stroke="#000" opacity=".12" stroke-width="1.5"/>
-        <g fill="#c9a24b"><circle cx="108" cy="166" r="2.2"/><circle cx="108" cy="188" r="2.2"/><circle cx="108" cy="210" r="2.2"/></g>
-        <path d="M96 138 L108 158 L120 138" fill="none" stroke="#c9a24b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-        <!-- shawl -->
-        <path d="M78 146 Q108 124 138 146 L142 160 Q108 142 74 162 Z" style="fill:var(--g-shawl,#9c2a45)"/>
-        <path d="M74 156 L66 262 L88 266 L92 168 Z" style="fill:var(--g-shawl,#9c2a45)"/>
-        <path d="M67 248 L89 252" stroke="#e0bd68" stroke-width="3"/>
-        <path d="M66 256 L88 260" stroke="#e0bd68" stroke-width="1.5"/>
-        <!-- head -->
-        <rect x="100" y="118" width="16" height="16" rx="6" fill="#c8916a"/>
-        <circle cx="83.5" cy="102" r="4.5" fill="#d9a47a"/>
-        <circle cx="132.5" cy="102" r="4.5" fill="#d9a47a"/>
-        <circle cx="108" cy="100" r="25" fill="#d9a47a"/>
-        <path d="M83 98 Q82 70 108 69 Q134 70 133 98 Q128 82 108 82 Q88 82 83 98 Z" fill="#2a1a1a"/>
-        <g class="eyes" fill="#2a1a1a"><circle cx="99" cy="102" r="2.3"/><circle cx="117" cy="102" r="2.3"/></g>
-        <path d="M94 95 Q99 92 104 94 M112 94 Q117 92 122 95" stroke="#2a1a1a" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-        <path d="M100 112 Q108 120 116 112" stroke="#7a3b2e" stroke-width="2" fill="none" stroke-linecap="round"/>
-        <circle cx="92" cy="110" r="4" fill="#e58a8a" opacity=".45"/>
-        <circle cx="124" cy="110" r="4" fill="#e58a8a" opacity=".45"/>
-      </g>
-
-      <!-- ===== BRIDE ===== -->
-      <g>
-        <path d="M184 156 Q214 144 244 156 L270 346 Q214 360 158 346 Z" style="fill:var(--b-saree,#b3202f)"/>
-        <path d="M200 236 L188 342 M214 238 L214 352 M228 236 L240 342" stroke="#000" opacity=".10" stroke-width="1.6" fill="none"/>
-        <path d="M159 334 Q214 348 269 334 L270 346 Q214 360 158 346 Z" style="fill:var(--b-trim,#c9a24b)"/>
-        <path d="M162 322 Q214 336 267 322" fill="none" stroke-width="2" stroke-dasharray="4 5" style="stroke:var(--b-trim,#c9a24b)"/>
-        <!-- blouse -->
-        <path d="M188 146 Q214 138 240 146 L242 190 Q214 198 186 190 Z" style="fill:var(--b-blouse,#7e1530)"/>
-        <!-- pallu -->
-        <path d="M190 142 L212 146 L262 262 L236 274 L200 190 Z" style="fill:var(--b-pallu,#c9344a)"/>
-        <path d="M236 274 L262 262" stroke="#e0bd68" stroke-width="4" stroke-linecap="round"/>
-        <path d="M205 150 L252 258" stroke="#e0bd68" stroke-width="1.5" stroke-dasharray="3 4" opacity=".8"/>
-        <!-- arms -->
-        <path d="M190 148 L174 160 L170 184 L186 188 L196 168 Z" style="fill:var(--b-blouse,#7e1530)"/>
-        <path d="M170 184 L186 188 L180 224 L166 220 Z" fill="#dba67c"/>
-        <path d="M167 212 L182 217 M166 217 L181 222" stroke="#e0bd68" stroke-width="2.4" stroke-linecap="round"/>
-        <path d="M238 148 L254 160 L258 184 L242 188 L234 168 Z" style="fill:var(--b-blouse,#7e1530)"/>
-        <path d="M258 184 L242 188 L246 234 L260 232 Z" fill="#dba67c"/>
-        <path d="M245 222 L260 220" stroke="#e0bd68" stroke-width="2.4" stroke-linecap="round"/>
-        <circle cx="253" cy="239" r="7" fill="#dba67c"/>
-        <!-- head -->
-        <circle cx="236" cy="86" r="13" fill="#1f1212"/>
-        <rect x="206" y="124" width="16" height="16" rx="6" fill="#c8916a"/>
-        <circle cx="214" cy="104" r="24" fill="#dba67c"/>
-        <path d="M190 104 Q190 76 214 76 Q238 78 238 104 Q230 88 214 88 Q198 88 190 104 Z" fill="#1f1212"/>
-        <g>
-          <circle cx="232" cy="76" r="3.6" fill="#fff6e8"/><circle cx="244" cy="80" r="3.6" fill="#f6a9b8"/>
-          <circle cx="248" cy="92" r="3.6" fill="#fff6e8"/><circle cx="240" cy="98" r="3.6" fill="#f6a9b8"/>
-          <circle cx="232" cy="76" r="1.2" fill="#e0bd68"/><circle cx="244" cy="80" r="1.2" fill="#e0bd68"/>
-          <circle cx="248" cy="92" r="1.2" fill="#e0bd68"/><circle cx="240" cy="98" r="1.2" fill="#e0bd68"/>
-        </g>
-        <path d="M214 85 q3.6 5 0 8.5 q-3.6 -3.5 0 -8.5Z" fill="#e0bd68"/>
-        <circle cx="190" cy="116" r="3" fill="#e0bd68"/><circle cx="238" cy="116" r="3" fill="#e0bd68"/>
-        <g class="eyes" fill="#2a1a1a"><circle cx="206" cy="106" r="2.3"/><circle cx="222" cy="106" r="2.3"/></g>
-        <path d="M200 100 Q206 96 211 99 M217 99 Q222 96 228 100" stroke="#2a1a1a" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-        <path d="M207 115 Q214 121 221 115" stroke="#a02a40" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-        <circle cx="199" cy="113" r="4" fill="#e58a8a" opacity=".5"/><circle cx="229" cy="113" r="4" fill="#e58a8a" opacity=".5"/>
-        <path d="M200 134 Q214 152 228 134" fill="none" stroke="#e0bd68" stroke-width="3" stroke-linecap="round"/>
-        <circle cx="214" cy="147" r="3" fill="#e0bd68"/>
-      </g>
-
-      <!-- joined hands (in front) -->
-      <circle cx="171" cy="226" r="9.5" fill="#d9a47a"/>
-      <path d="M165 222 Q171 218 177 222" stroke="#b3835e" stroke-width="1.4" fill="none" stroke-linecap="round"/>
-    </g>
-
-    <!-- Gold corner ornament for the invitation card -->
     <g id="corner" fill="none" stroke="#c9a24b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
       <path d="M4 60 V4 H60"/>
       <path d="M12 52 V12 H52" opacity=".55"/>
@@ -111,49 +24,69 @@
       <circle cx="30" cy="30" r="3.4" fill="#c25a73" stroke="none"/>
       <circle cx="47" cy="15" r="2" fill="#c9a24b" stroke="none"/><circle cx="15" cy="47" r="2" fill="#c9a24b" stroke="none"/>
     </g>
-
     <path id="heart" d="M12 21 C-6 9 3 -2 12 5 C21 -2 30 9 12 21Z"/>
   </defs>
 </svg>
 
-<!-- ===== top controls ===== -->
-<div class="toolbar" role="toolbar">
-  <button class="music" id="musicBtn" type="button" aria-pressed="false" aria-label="Music" hidden>
-    <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>
-  </button>
+<!-- ===================== ENVELOPE GATE ===================== -->
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+  <p class="gate-title" id="gateTitle" data-i18n="gate.title"></p>
+  <div class="envelope" id="envelope">
+    <svg class="env-svg" viewBox="0 0 300 250" aria-hidden="true">
+      <svg x="0" y="0" width="300" height="130" viewBox="0 0 300 130" id="envHeads"><use href="#art-peek"/></svg>
+      <g id="envBody">
+        <rect x="10" y="100" width="280" height="142" rx="10" fill="#fbf0dc" stroke="#d6bf94" stroke-width="1.5"/>
+        <rect x="18" y="108" width="264" height="126" rx="7" fill="none" stroke="#c9a24b" stroke-width="1.2" stroke-dasharray="4 4"/>
+        <g transform="translate(20 214) scale(.5 -.5)"><use href="#corner"/></g>
+        <g transform="translate(280 214) scale(-.5 -.5)"><use href="#corner"/></g>
+        <path id="envFlap" d="M10 108 L150 192 L290 108 Z" fill="#f6e8cb" stroke="#d6bf94" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M18 112 L150 188 L282 112" fill="none" stroke="#c9a24b" stroke-width="1" stroke-dasharray="3 4"/>
+        <path d="M10 178 H290 M10 186 H290" stroke="#a8332f" stroke-width="2" opacity=".8"/>
+      </g>
+      <g id="envSeal">
+        <circle cx="150" cy="188" r="23" fill="#a8213a" stroke="#7e1530" stroke-width="2"/>
+        <circle cx="150" cy="188" r="17" fill="none" stroke="#d9627d" stroke-width="1.2" stroke-dasharray="3 3"/>
+        <g fill="#e0bd68"><circle cx="150" cy="178" r="4.4"/><circle cx="159" cy="185" r="4.4"/><circle cx="156" cy="196" r="4.4"/><circle cx="144" cy="196" r="4.4"/><circle cx="141" cy="185" r="4.4"/></g>
+        <circle cx="150" cy="188" r="3.6" fill="#7e1530"/>
+      </g>
+    </svg>
+    <div class="env-names" data-i18n="hero.names"></div>
+    <button class="seal-btn" id="sealBtn" type="button" data-i18n-label="gate.seal"></button>
+  </div>
+  <p class="gate-hint" data-i18n="gate.hint"></p>
+</div>
+
+<!-- ===================== CONTROLS ===================== -->
+<div class="toolbar">
   <div class="lang" role="group" aria-label="Language">
     <button type="button" data-lang="bn" class="is-on">বাং</button>
     <button type="button" data-lang="en">EN</button>
   </div>
 </div>
+<button class="music" id="musicBtn" type="button" aria-pressed="false" hidden>
+  <svg viewBox="0 0 24 24" aria-hidden="true" class="ic-off"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  <svg viewBox="0 0 24 24" aria-hidden="true" class="ic-on"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.6 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+</button>
 
 <div class="page" id="page">
+  <svg class="thread" id="thread" aria-hidden="true"><path id="threadPath" pathLength="1"/></svg>
 
   <!-- ===================== HERO ===================== -->
   <section class="hero" id="hero">
     <div class="petals" id="petals" aria-hidden="true"></div>
-
     <p class="eyebrow" data-i18n="hero.eyebrow"></p>
-
     <div class="hero-art">
       <svg class="heart-frame" viewBox="0 0 400 420" aria-hidden="true">
         <path id="heartPath" pathLength="1"
           d="M200 392 C58 280 26 196 26 134 C26 72 72 36 118 36 C154 36 186 56 200 88 C214 56 246 36 282 36 C328 36 374 72 374 134 C374 196 342 280 200 392 Z"/>
       </svg>
       <div class="float-hearts" id="floatHearts" aria-hidden="true"></div>
-      <svg class="couple hero-couple" viewBox="0 0 320 380" role="img" aria-label="Illustration of the couple holding hands">
-        <use href="#couple"/>
-      </svg>
+      <div class="hero-couple" data-art="hero" data-label="Illustration of the couple holding hands"></div>
     </div>
-
     <h1 class="hero-title" data-i18n="hero.title"></h1>
     <p class="hero-names" data-i18n="hero.names"></p>
     <p class="hero-date" data-i18n="hero.date"></p>
-
-    <div class="scroll-hint" aria-hidden="true">
-      <span data-i18n="hero.hint"></span>
-      <i></i>
-    </div>
+    <a class="more" href="#invite"><span data-i18n="scroll.more"></span><i aria-hidden="true">↓</i></a>
   </section>
 
   <!-- ===================== INVITATION CARD ===================== -->
@@ -163,7 +96,6 @@
       <svg class="corner c-tr" viewBox="0 0 64 64" aria-hidden="true"><use href="#corner"/></svg>
       <svg class="corner c-bl" viewBox="0 0 64 64" aria-hidden="true"><use href="#corner"/></svg>
       <svg class="corner c-br" viewBox="0 0 64 64" aria-hidden="true"><use href="#corner"/></svg>
-
       <p class="kicker" data-i18n="invite.kicker"></p>
       <div class="rule"><svg viewBox="0 0 24 22"><use href="#heart"/></svg></div>
       <p class="line" data-i18n="invite.l1"></p>
@@ -174,55 +106,17 @@
     </div>
   </section>
 
-  <!-- ===================== HEARTBEAT DIVIDER ===================== -->
+  <!-- ===================== HEARTBEAT ===================== -->
   <section class="pulse" id="pulse" aria-hidden="true">
     <svg viewBox="0 0 400 120" preserveAspectRatio="xMidYMid meet">
-      <path id="ecg" pathLength="1"
-        d="M0 70 H96 L108 70 L120 44 L134 98 L148 14 L162 84 L172 70 H250 L262 70 L272 52 L282 86 L290 70 H318"/>
+      <path id="ecg" pathLength="1" d="M0 70 H96 L108 70 L120 44 L134 98 L148 14 L162 84 L172 70 H250 L262 70 L272 52 L282 86 L290 70 H318"/>
       <g transform="translate(326 44)"><use id="pulseHeart" href="#heart"/></g>
     </svg>
   </section>
 
-  <!-- ===================== EVENTS ===================== -->
-  <section class="events" id="events">
-    <h2 class="section-title" data-i18n="events.title"></h2>
-
-    <article class="event" data-reveal
-      style="--g-top:#f4c63d;--g-shawl:#e08a1e;--b-saree:#f2b705;--b-pallu:#f7d04a;--b-blouse:#2f7d4f;--b-trim:#2f7d4f">
-      <svg class="couple" viewBox="0 0 320 380" aria-hidden="true"><use href="#couple"/></svg>
-      <div class="event-body">
-        <h3 data-i18n="ev1.name"></h3>
-        <p class="when" data-i18n="ev1.date"></p>
-        <p class="time" data-i18n="ev1.time"></p>
-        <p class="where" data-i18n="ev1.place"></p>
-      </div>
-    </article>
-
-    <article class="event" data-reveal
-      style="--g-top:#f1dcb4;--g-shawl:#c9a24b;--b-saree:#9b1c3a;--b-pallu:#b8294a;--b-blouse:#5e1027;--b-trim:#d8b45a">
-      <svg class="couple" viewBox="0 0 320 380" aria-hidden="true"><use href="#couple"/></svg>
-      <div class="event-body">
-        <h3 data-i18n="ev2.name"></h3>
-        <p class="when" data-i18n="ev2.date"></p>
-        <p class="time" data-i18n="ev2.time"></p>
-        <p class="where" data-i18n="ev2.place"></p>
-      </div>
-    </article>
-
-    <article class="event" data-reveal
-      style="--g-top:#2d5560;--g-shawl:#e7b8c3;--b-saree:#d86a8a;--b-pallu:#ec92ab;--b-blouse:#8c2a4a;--b-trim:#f0d68a">
-      <svg class="couple" viewBox="0 0 320 380" aria-hidden="true"><use href="#couple"/></svg>
-      <div class="event-body">
-        <h3 data-i18n="ev3.name"></h3>
-        <p class="when" data-i18n="ev3.date"></p>
-        <p class="time" data-i18n="ev3.time"></p>
-        <p class="where" data-i18n="ev3.place"></p>
-      </div>
-    </article>
-  </section>
-
   <!-- ===================== COUNTDOWN ===================== -->
   <section class="countdown" id="countdown">
+    <div class="art-wrap" data-art="wait" data-label="The couple waiting impatiently"></div>
     <h2 class="section-title" data-i18n="count.title"></h2>
     <div class="clock" id="clock" role="timer">
       <div class="unit"><b id="cd-d">0</b><span data-i18n="count.d"></span></div>
@@ -230,25 +124,35 @@
       <div class="unit"><b id="cd-m">0</b><span data-i18n="count.m"></span></div>
       <div class="unit"><b id="cd-s">0</b><span data-i18n="count.s"></span></div>
     </div>
+    <p class="tag" id="cd-tag" data-i18n="count.tag"></p>
     <p class="done" id="cd-done" data-i18n="count.done" hidden></p>
   </section>
 
-  <!-- ===================== VENUE ===================== -->
-  <section class="venue" id="venue">
-    <h2 class="section-title" data-i18n="venue.title"></h2>
-    <div class="venue-card" data-reveal>
-      <svg class="pin" viewBox="0 0 40 52" aria-hidden="true"><path d="M20 2C10 2 3 9.5 3 19c0 13 17 31 17 31s17-18 17-31C37 9.5 30 2 20 2Z"/><circle cx="20" cy="19" r="6.5"/></svg>
-      <h3 data-i18n="venue.name"></h3>
-      <p data-i18n="venue.addr"></p>
-      <div class="btn-row">
-        <a class="btn" id="mapBtn" href="#" target="_blank" rel="noopener" data-i18n="venue.map"></a>
-        <button class="btn ghost" id="calBtn" type="button" data-i18n="venue.cal"></button>
-      </div>
-    </div>
+  <!-- ===================== EVENTS (rendered from config.events) ===================== -->
+  <section class="events" id="events">
+    <h2 class="section-title" data-i18n="events.title"></h2>
+    <p class="sub" data-i18n="events.sub"></p>
+    <div class="event-list" id="eventList"></div>
+  </section>
+
+  <!-- ===================== OUR STORY ===================== -->
+  <section class="story" id="story">
+    <div class="art-wrap" data-art="story" data-label="The couple sharing tea on a bench"></div>
+    <h2 class="section-title" data-i18n="story.title"></h2>
+    <p class="prose" data-i18n="story.p1"></p>
+    <p class="prose" data-i18n="story.p2"></p>
+  </section>
+
+  <!-- ===================== MOMENTS ===================== -->
+  <section class="moments" id="moments">
+    <div class="art-wrap" data-art="frame" data-label="The couple holding a golden photo frame"></div>
+    <h2 class="section-title" data-i18n="moments.title"></h2>
+    <div class="polaroids" id="polaroids"></div>
   </section>
 
   <!-- ===================== RSVP ===================== -->
   <section class="rsvp" id="rsvp">
+    <div class="art-wrap" data-art="post" data-label="The couple posting a letter"></div>
     <h2 class="section-title" data-i18n="rsvp.title"></h2>
     <p class="sub" data-i18n="rsvp.sub"></p>
     <form id="rsvpForm" class="form" novalidate>
@@ -272,19 +176,39 @@
         <textarea name="msg" rows="3"></textarea>
       </label>
       <p class="error" id="rsvpError" role="alert" hidden></p>
+      <p class="thanks" id="rsvpThanks" role="status" hidden></p>
       <button class="btn wa" type="submit"><span data-i18n="rsvp.send"></span></button>
     </form>
   </section>
 
-  <footer class="footer">
-    <svg viewBox="0 0 24 22" class="foot-heart" aria-hidden="true"><use href="#heart"/></svg>
-    <p data-i18n="footer.l1"></p>
-    <p class="strong" data-i18n="footer.l2"></p>
-  </footer>
+  <!-- ===================== WISHES ===================== -->
+  <section class="wishes" id="wishes">
+    <h2 class="section-title" data-i18n="wishes.title"></h2>
+    <div class="wish-list" id="wishList"></div>
+  </section>
+
+  <!-- ===================== CLOSING ===================== -->
+  <section class="end" id="end">
+    <svg class="end-heart" viewBox="0 0 300 150" aria-hidden="true">
+      <path id="endLine" pathLength="1" d="M0 130 C60 126 110 140 150 120 C120 100 96 60 120 34 C140 12 170 20 150 62 C130 20 160 12 180 34 C204 60 180 100 150 120 C190 140 240 126 300 130"/>
+    </svg>
+    <div class="art-wrap wide" data-art="rickshaw" data-label="The couple riding a rickshaw"></div>
+    <h2 class="end-title" data-i18n="end.title"></h2>
+    <p class="end-l" data-i18n="end.l1"></p>
+    <p class="end-names" data-i18n="end.names"></p>
+  </section>
+</div>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" hidden>
+  <button class="lb-close" id="lbClose" type="button">×</button>
+  <button class="lb-nav lb-prev" id="lbPrev" type="button">‹</button>
+  <img id="lbImg" alt="">
+  <button class="lb-nav lb-next" id="lbNext" type="button">›</button>
 </div>
 
 <script src="assets/vendor/gsap.min.js"></script>
 <script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="js/art.js"></script>
 <script src="js/content.js"></script>
 <script src="js/main.js"></script>
 </body>

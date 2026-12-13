@@ -49,3 +49,14 @@ The content/markup split is deliberate:
 
 - No server: RSVP is a WhatsApp link only (no guest list or database).
 - Only one illustration pose; extra poses per event need more SVG art.
+
+
+## v2 — sections added
+Envelope gate, hero, invitation card, heartbeat line, countdown, 5 events (map + add-to-calendar each), our story, moments (lightbox), postbox RSVP (via WhatsApp), wishes, closing rickshaw. Illustrations are original SVG in `js/art.js`.
+
+### Not done / limits
+- Wishes are static sample text; a real guest wall needs a backend.
+- RSVP only opens WhatsApp (set `config.whatsapp`); nothing is stored.
+- Gallery uses placeholders until you fill `config.photos`.
+- No music file included (`assets/audio/music.mp3`); the button stays hidden without it.
+- Names, dates and venues are sample data in `js/content.js`.
