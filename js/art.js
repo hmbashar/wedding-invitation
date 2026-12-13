@@ -69,7 +69,7 @@
     var st = ' fill="none" stroke="' + lip + '" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"';
     if (mood === "laugh") return '<g class="a-laugh"><path d="M-13 ' + (y - 2) + ' Q0 ' + (y + 24) + ' 13 ' + (y - 2) + ' Q0 ' + (y + 3) + ' -13 ' + (y - 2) + 'Z" fill="#8a2f35" stroke="' + lip + '" stroke-width="1.6" stroke-linejoin="round"/>' +
       '<path d="M-10 ' + (y - 1) + ' Q0 ' + (y + 3) + ' 10 ' + (y - 1) + ' L9 ' + (y + 3) + ' Q0 ' + (y + 6.5) + ' -9 ' + (y + 3) + 'Z" fill="#fff"/><ellipse cx="0" cy="' + (y + 12) + '" rx="6.5" ry="3.8" fill="#e9777f"/></g>';
-    if (mood === "grin") return '<path d="M-12 ' + (y - 2) + ' Q0 ' + (y + 14) + ' 12 ' + (y - 2) + ' Q0 ' + (y + 2) + ' -12 ' + (y - 2) + 'Z" fill="#8a2f35" stroke="' + lip + '" stroke-width="1.5" stroke-linejoin="round"/><path d="M-9 ' + (y - 1) + ' Q0 ' + (y + 2.5) + ' 9 ' + (y - 1) + ' L8 ' + (y + 2.5) + ' Q0 ' + (y + 5) + ' -8 ' + (y + 2.5) + 'Z" fill="#fff"/>';
+    if (mood === "grin") return '<path d="M-11 ' + (y - 2) + ' Q0 ' + (y + 8) + ' 11 ' + (y - 2) + ' Q0 ' + (y + 1) + ' -11 ' + (y - 2) + 'Z" fill="#8a2f35" stroke="' + lip + '" stroke-width="1.5" stroke-linejoin="round"/><path d="M-9 ' + (y - 1) + ' Q0 ' + (y + 2.5) + ' 9 ' + (y - 1) + ' L8 ' + (y + 2.5) + ' Q0 ' + (y + 5) + ' -8 ' + (y + 2.5) + 'Z" fill="#fff"/>';
     if (mood === "tease") return '<path d="M-9 ' + y + ' Q0 ' + (y + 7) + ' 9 ' + (y - 1) + '"' + st + '/><path d="M1 ' + (y + 3) + ' q1 11 8 8 q5 -4 1 -10Z" fill="#e9777f" stroke="' + lip + '" stroke-width="1.3" stroke-linejoin="round"/><path d="M6 ' + (y + 4) + ' v5" stroke="#c4525e" stroke-width="1.2"/>';
     if (mood === "shock") return '<ellipse cx="0" cy="' + (y + 4) + '" rx="5" ry="6.5" fill="#8a2f35" stroke="' + lip + '" stroke-width="1.6"/>';
     if (mood === "smirk") return '<path d="M-7 ' + (y + 2) + ' Q2 ' + (y + 5) + ' 10 ' + (y - 3) + '"' + st + '/>';
@@ -136,7 +136,7 @@
     var inner = kind === "g" ? groomHead(mood, o) : brideHead(mood, o);
     var cy = kind === "g" ? 100 : 102;
     var cls = "a-head" + (mood === "laugh" ? " a-shake" : "");
-    return '<g class="' + cls + '" style="animation-delay:' + (-((x || 0) % 5) * 0.7).toFixed(2) + 's">' + g("translate(" + (x || 0) + " " + (y || 0) + ") rotate(" + (tilt || 0) + " 0 " + (cy + 28) + ") translate(0 " + (cy + 28) + ") scale(1.22) translate(0 " + -(cy + 28) + ")", inner) + "</g>";
+    return '<g class="' + cls + '" style="animation-delay:' + (-((x || 0) % 5) * 0.7).toFixed(2) + 's">' + g("translate(" + (x || 0) + " " + (y || 0) + ") rotate(" + (tilt || 0) + " 0 " + (cy + 28) + ") translate(0 " + (cy + 28) + ") scale(1.1) translate(0 " + -(cy + 28) + ")", inner) + "</g>";
   }
 
   /* ---------- standing bodies ---------- */
@@ -277,16 +277,16 @@
   // 1) hero: couple holding hands
   SC.hero = [VB.hero = "0 0 320 380",
     '<g style="--g-top:#f3dfb9;--g-shawl:#9c2a45;--b-saree:#b3202f;--b-pallu:#c9344a;--b-blouse:#7e1530;--b-trim:#c9a24b">' +
-    at(108, 0, groomStanding({ arms: [[[-26, 150], [-44, 200], [-50, 238]], [[26, 150], [48, 198], [63, 226]]], mood: "grin" })) +
-    at(214, 0, brideStanding({ arms: [[[-24, 152], [-40, 188], [-43, 226]], [[24, 152], [40, 196], [46, 236]]], mood: "wink" })) +
+    at(108, 0, groomStanding({ arms: [[[-26, 150], [-44, 200], [-50, 238]], [[26, 150], [48, 198], [63, 226]]], mood: "smile" })) +
+    at(214, 0, brideStanding({ arms: [[[-24, 152], [-40, 188], [-43, 226]], [[24, 152], [40, 196], [46, 236]]], mood: "shy" })) +
     hand([171, 226], 9) + "</g>"];
 
   // 2) countdown: waiting couple
   SC.wait = [VB.wait = "0 0 320 380",
     '<g style="--g-top:#f3dfb9;--g-shawl:#9c2a45;--b-saree:#b3202f;--b-pallu:#c9344a;--b-blouse:#7e1530;--b-trim:#c9a24b">' +
-    at(84, 0, groomStanding({ arms: [[[-26, 150], [-44, 200], [-50, 238]], [[26, 150], [56, 192], [18, 178]]], mood: "shock", tilt: 4 })) +
+    at(84, 0, groomStanding({ arms: [[[-26, 150], [-44, 200], [-50, 238]], [[26, 150], [56, 192], [18, 178]]], mood: "look", tilt: 4 })) +
     '<circle cx="104" cy="178" r="5.2" fill="' + GOLD + '" stroke="' + INK + '" stroke-opacity=".4"/><path d="M104 175 V178 H106.5" stroke="' + INK + '" stroke-width="1" fill="none"/>' +
-    at(236, 0, brideStanding({ arms: [[[-24, 154], [-36, 194], [14, 188]], [[24, 154], [38, 194], [-18, 182]]], mood: "smirk", tilt: -3 })) +
+    at(236, 0, brideStanding({ arms: [[[-24, 154], [-36, 194], [14, 188]], [[24, 154], [38, 194], [-18, 182]]], mood: "pout", tilt: -3 })) +
     '<path d="M268 344 q10 -4 14 -12 M276 349 q12 -5 17 -15" fill="none" stroke="' + INK + '" stroke-width="1.6" stroke-linecap="round" opacity=".5"/>' +
     '<g fill="none" stroke="' + INK + '" stroke-width="1.6" stroke-linecap="round" opacity=".45"><path d="M150 92 l6 -8 M160 100 l9 -5 M148 106 l-8 -2"/></g></g>'];
 
@@ -294,8 +294,8 @@
   SC.holud = [VB.holud = "0 0 320 380",
     '<g style="--g-top:#f4c63d;--g-shawl:#e8901c;--g-pants:#fffaf0;--b-saree:#f2b705;--b-pallu:#f7d04a;--b-blouse:#2f7d4f;--b-trim:#2f7d4f">' +
     petals([[40, 352, "#f08a1c", 20], [64, 358, "#f2b800", -30], [150, 356, "#f08a1c", 10], [176, 351, "#f2b800", 40], [262, 355, "#f08a1c", -10], [286, 349, "#f2b800", 25], [120, 360, "#f08a1c", 60]]) +
-    at(224, 0, groomStanding({ mood: "shock", tilt: -4, head: { smudge: true, glasses: true } })) +
-    at(98, 0, brideStanding({ arms: [[[-24, 152], [-48, 192], [-36, 214]], [[24, 152], [58, 150], [102, 114]]], mood: "laugh", tilt: 3 })) +
+    at(224, 0, groomStanding({ mood: "shy", tilt: -4, head: { smudge: true, glasses: true } })) +
+    at(98, 0, brideStanding({ arms: [[[-24, 152], [-48, 192], [-36, 214]], [[24, 152], [58, 150], [102, 114]]], mood: "grin", tilt: 3 })) +
     bowl(62, 218) + hand([62, 214], 5.6) + "</g>"];
 
   // 4) mehedi
@@ -303,8 +303,8 @@
     '<g style="--g-top:#6f8f4a;--g-shawl:#f3dfb9;--g-pants:#fffaf0;--b-saree:#7a8f3a;--b-pallu:#e9c35a;--b-blouse:#5f6f2c;--b-trim:#d8b45a">' +
     '<ellipse cx="160" cy="322" rx="146" ry="28" fill="#d9b886"' + outline() + "/>" +
     '<ellipse cx="160" cy="322" rx="120" ry="21" fill="none" stroke="#a9792f" stroke-width="2" stroke-dasharray="6 5"/><ellipse cx="160" cy="322" rx="90" ry="15" fill="none" stroke="#a9792f" stroke-width="1.4" opacity=".7"/>' +
-    at(88, 4, brideSeated({ arms: [[[-24, 182], [-48, 214], [-32, 182]], [[24, 182], [54, 196], [80, 182]]], mood: "tease" })) +
-    at(240, 4, groomSeated({ arms: [[[-26, 180], [-52, 200], [-76, 184]], [[26, 180], [46, 226], [34, 262]]], mood: "laugh" })) +
+    at(88, 4, brideSeated({ arms: [[[-24, 182], [-48, 214], [-32, 182]], [[24, 182], [54, 196], [80, 182]]], mood: "shy" })) +
+    at(240, 4, groomSeated({ arms: [[[-26, 180], [-52, 200], [-76, 184]], [[26, 180], [46, 226], [34, 262]]], mood: "smile" })) +
     // henna: dots on palms and a cone
     '<g fill="#7a2a1c"><circle cx="64" cy="184" r="1.7"/><circle cx="69" cy="188" r="1.7"/><circle cx="60" cy="189" r="1.7"/><circle cx="176" cy="184" r="1.7"/><circle cx="181" cy="188" r="1.7"/><circle cx="172" cy="189" r="1.7"/></g>' +
     '<path d="M158 186 L138 178 L162 176 Z" fill="#7a8f3a"' + outline() + "/>" + hand([163, 184], 5) +
@@ -313,7 +313,7 @@
   // 5) aqd
   SC.aqd = [VB.aqd = "0 0 320 380",
     '<g style="--g-top:#f3dfb9;--g-shawl:#9c2a45;--b-saree:#a8213a;--b-pallu:#c9344a;--b-blouse:#6e1228;--b-trim:#d8b45a">' +
-    at(94, 40, brideSeated({ arms: [[[-24, 182], [-40, 224], [-34, 262]], [[24, 182], [44, 206], [12, 168]]], mood: "grin", tilt: -3 })) +
+    at(94, 40, brideSeated({ arms: [[[-24, 182], [-40, 224], [-34, 262]], [[24, 182], [44, 206], [12, 168]]], mood: "smile", tilt: -3 })) +
     at(238, 40, groomSeated({ arms: [[[-26, 180], [-48, 222], [-84, 250]], [[26, 180], [46, 226], [34, 262]]], mood: "shy", head: { cap: true }, tilt: 4 })) +
     // table
     '<rect x="26" y="262" width="268" height="14" rx="3" fill="#8b5a34"' + outline() + "/><rect x=\"34\" y=\"276\" width=\"252\" height=\"8\" fill=\"#6e4526\"/>" +
@@ -331,21 +331,21 @@
   SC.reception = [VB.reception = "0 0 320 380",
     '<g style="--g-top:#f1dcb4;--g-shawl:#c9a24b;--b-saree:#b8294a;--b-pallu:#d6405f;--b-blouse:#6e1228;--b-trim:#e0bd68">' +
     g("translate(14 38) scale(.9)",
-      at(98, 0, groomStanding({ arms: [[[-26, 150], [-54, 112], [-40, 66]], [[26, 150], [54, 112], [40, 66]]], mood: "shock", tilt: -3 })) +
+      at(98, 0, groomStanding({ arms: [[[-26, 150], [-54, 112], [-40, 66]], [[26, 150], [54, 112], [40, 66]]], mood: "pout", tilt: -3 })) +
       basket(98, 40, 46, 28) + basket(98, 12, 38, 26) + basket(98, -14, 30, 24) +
       '<ellipse cx="98" cy="-24" rx="16" ry="12" fill="#b3202f"' + outline() + '/><path d="M82 -26 Q98 -40 114 -26" fill="none" stroke="' + GOLD + '" stroke-width="3"/>' +
       hand([58, 66], 7.5) + hand([138, 66], 7.5) +
-      at(232, 0, brideStanding({ arms: [[[-24, 152], [-40, 196], [-46, 236]], [[24, 152], [50, 140], [76, 122]]], mood: "laugh", tilt: 2 }))) +
+      at(232, 0, brideStanding({ arms: [[[-24, 152], [-40, 196], [-46, 236]], [[24, 152], [50, 140], [76, 122]]], mood: "grin", tilt: 2 }))) +
     "</g>"];
 
   // 7) bou bhat: serving food
   SC.boubhat = [VB.boubhat = "0 0 320 380",
     '<g style="--g-top:#f3dfb9;--g-shawl:#c0392b;--g-pants:#fffaf0;--b-saree:#d4601e;--b-pallu:#e8863a;--b-blouse:#8a2c12;--b-trim:#f0d68a">' +
     '<ellipse cx="118" cy="332" rx="104" ry="22" fill="#d9b886"' + outline() + "/><path d=\"M30 332 Q118 346 206 332\" fill=\"none\" stroke=\"#a9792f\" stroke-width=\"1.6\" stroke-dasharray=\"6 5\"/>" +
-    at(104, 0, groomSeated({ arms: [[[-26, 180], [-50, 226], [-34, 286]], [[26, 180], [48, 200], [18, 154]]], mood: "tease", tilt: -3 })) +
+    at(104, 0, groomSeated({ arms: [[[-26, 180], [-50, 226], [-34, 286]], [[26, 180], [48, 200], [18, 154]]], mood: "smile", tilt: -3 })) +
     '<ellipse cx="104" cy="306" rx="50" ry="14" fill="#fff"' + outline() + "/><ellipse cx=\"104\" cy=\"304\" rx=\"38\" ry=\"9\" fill=\"#f2c24a\"/><path d=\"M80 300 Q104 284 128 300 Q104 312 80 300Z\" fill=\"#f6d36a\"/><g fill=\"#9c3b1a\"><circle cx=\"92\" cy=\"302\" r=\"3\"/><circle cx=\"112\" cy=\"298\" r=\"3\"/><circle cx=\"118\" cy=\"306\" r=\"3\"/></g>" +
     '<path d="M124 158 L136 148" stroke="#b9ab8a" stroke-width="3" stroke-linecap="round"/><ellipse cx="122" cy="160" rx="6" ry="3.4" fill="#d9a93a" transform="rotate(-35 122 160)"/>' +
-    at(244, 0, brideStanding({ arms: [[[-24, 152], [-42, 196], [-16, 216]], [[24, 152], [42, 196], [16, 216]]], mood: "laugh", tilt: -3 })) +
+    at(244, 0, brideStanding({ arms: [[[-24, 152], [-42, 196], [-16, 216]], [[24, 152], [42, 196], [16, 216]]], mood: "smirk", tilt: -3 })) +
     bowl(244, 222, "#f2c24a") + hand([228, 216], 6) + hand([260, 216], 6) +
     "</g>"];
 
@@ -354,8 +354,8 @@
     '<g style="--g-top:#f3ead6;--g-pants:#4f6f95;--b-saree:#8e1f33;--b-pallu:#f0dcc0">' +
     '<rect x="52" y="168" width="236" height="12" rx="3" fill="#a06a3c"' + outline() + "/><rect x=\"52\" y=\"192\" width=\"236\" height=\"12\" rx=\"3\" fill=\"#a06a3c\"" + outline() + "/>" +
     '<rect x="58" y="168" width="10" height="100" fill="#8b5a34"/><rect x="272" y="168" width="10" height="100" fill="#8b5a34"/>' +
-    at(128, 0, benchGroom({ arms: [[[-26, 152], [-46, 198], [-30, 232]], [[26, 152], [46, 196], [18, 206]]], mood: "laugh", tilt: 4 })) +
-    at(214, 0, benchBride({ arms: [[[-24, 154], [-42, 198], [-18, 208]], [[24, 154], [40, 198], [28, 232]]], mood: "wink", tilt: -4 })) +
+    at(128, 0, benchGroom({ arms: [[[-26, 152], [-46, 198], [-30, 232]], [[26, 152], [46, 196], [18, 206]]], mood: "smile", tilt: 4 })) +
+    at(214, 0, benchBride({ arms: [[[-24, 154], [-42, 198], [-18, 208]], [[24, 154], [40, 198], [28, 232]]], mood: "shy", tilt: -4 })) +
     '<rect x="46" y="262" width="248" height="14" rx="3" fill="#b27a46"' + outline() + "/><rect x=\"46\" y=\"276\" width=\"248\" height=\"6\" fill=\"#8b5a34\"/>" +
     '<rect x="56" y="282" width="12" height="64" fill="#8b5a34"/><rect x="272" y="282" width="12" height="64" fill="#8b5a34"/>' +
     // cups
@@ -370,8 +370,8 @@
   // 9) golden frame
   SC.frame = [VB.frame = "0 0 320 380",
     '<g style="--g-top:#efd9ad;--g-shawl:#9c2a45;--b-saree:#a8213a;--b-pallu:#c9344a;--b-blouse:#6e1228;--b-trim:#d8b45a">' +
-    at(206, 0, groomStanding({ arms: [[[-26, 150], [-44, 200], [-50, 238]], [[26, 152], [46, 170], [48, 118]]], mood: "grin", tilt: 3 })) +
-    at(112, 0, brideStanding({ arms: [[[-24, 152], [-46, 172], [-48, 118]], [[24, 152], [40, 196], [46, 236]]], mood: "wink", tilt: -3 })) +
+    at(206, 0, groomStanding({ arms: [[[-26, 150], [-44, 200], [-50, 238]], [[26, 152], [46, 170], [48, 118]]], mood: "smile", tilt: 3 })) +
+    at(112, 0, brideStanding({ arms: [[[-24, 152], [-46, 172], [-48, 118]], [[24, 152], [40, 196], [46, 236]]], mood: "smile", tilt: -3 })) +
     '<rect x="58" y="44" width="200" height="118" rx="8" fill="none" stroke="#d9a93a" stroke-width="10"/><rect x="64" y="50" width="188" height="106" rx="5" fill="none" stroke="#a8761a" stroke-width="2"/>' +
     '<g fill="#d9a93a" stroke="#a8761a" stroke-width="1.4"><circle cx="58" cy="44" r="8"/><circle cx="258" cy="44" r="8"/><circle cx="58" cy="162" r="8"/><circle cx="258" cy="162" r="8"/><circle cx="158" cy="42" r="10"/></g>' +
     hand([64, 120], 7) + hand([254, 120], 7.5) + "</g>"];
@@ -384,9 +384,9 @@
     '<rect x="256" y="140" width="40" height="8" rx="4" fill="#3a0e0a"/><rect x="244" y="186" width="64" height="30" fill="#fff6e8" opacity=".95"/>' +
     '<text x="276" y="207" text-anchor="middle" font-size="17" fill="#8f2417" font-family="Tiro Bangla, serif">ডাক</text>' +
     '<path d="M252 120 q0 -8 6 -8" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/>' +
-    at(70, 0, groomStanding({ arms: [[[-26, 150], [-44, 200], [-50, 238]], [[26, 150], [50, 196], [64, 222]]], mood: "tease", tilt: 4 })) +
+    at(70, 0, groomStanding({ arms: [[[-26, 150], [-44, 200], [-50, 238]], [[26, 150], [50, 196], [64, 222]]], mood: "smile", tilt: 4 })) +
     '<g transform="rotate(-10 88 222)"><rect x="80" y="214" width="26" height="18" rx="2" fill="#fff6e8"' + outline() + '/><path d="M80 214 L93 224 L106 214" fill="none" stroke="#c9a24b" stroke-width="1.2"/></g>' + hand([80, 224], 6.4) +
-    at(156, 0, brideStanding({ arms: [[[-24, 152], [-40, 196], [-46, 236]], [[24, 152], [62, 142], [92, 148]]], mood: "laugh", tilt: 3 })) +
+    at(156, 0, brideStanding({ arms: [[[-24, 152], [-40, 196], [-46, 236]], [[24, 152], [62, 142], [92, 148]]], mood: "smile", tilt: 3 })) +
     '<g transform="rotate(-4 252 142)"><rect x="238" y="132" width="26" height="18" rx="2" fill="#fff6e8"' + outline() + '/><path d="M238 132 L251 142 L264 132" fill="none" stroke="#c9a24b" stroke-width="1.2"/></g>' +
     '<path d="M226 176 l6 -6 l6 6 l8 -3" fill="none" stroke="#c25a73" stroke-width="2" stroke-linecap="round" opacity="0"/>' +
     "</g>"];
@@ -439,7 +439,7 @@
     '<g style="--g-top:#f3dfb9;--g-shawl:#9c2a45;--b-blouse:#7e1530">' +
     '<path d="M32 130 Q40 100 92 96 Q146 100 152 130Z" style="fill:#b3202f"' + outline() + "/><path d=\"M44 122 Q92 108 142 122\" fill=\"none\" stroke=\"" + GOLD + "\" stroke-width=\"3\"/>" +
     '<path d="M158 130 Q164 100 216 96 Q268 100 272 130Z" style="fill:#f3dfb9"' + outline() + "/><path d=\"M170 104 Q216 90 262 104 L266 118 Q216 102 168 120Z\" style=\"fill:#9c2a45\"/>" +
-    at(92, -34, head("b", "shy", {}, 0, 0, -3)) + at(216, -32, head("g", "laugh", {}, 0, 0, 3)) +
+    at(92, -34, head("b", "shy", {}, 0, 0, -3)) + at(216, -32, head("g", "shy", {}, 0, 0, 3)) +
     '<path d="M104 92 L110 78" stroke="' + SKIN + '" stroke-width="7" stroke-linecap="round"/><circle cx="110" cy="76" r="4" fill="' + SKIN + '"/>' +
     hand([194, 66], 6) + "</g>"];
 
