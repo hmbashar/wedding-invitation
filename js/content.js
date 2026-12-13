@@ -135,7 +135,7 @@ window.INVITE = {
       "hero.eyebrow": "Shubho Bibaho",
       "hero.title": "We're getting married!",
       "hero.names": "Asif & Mim",
-      "hero.date": "৮ মে ২০২৮ · Dhaka",
+      "hero.date": "8 May 2028 · Dhaka",
 
       "invite.kicker": "Invitation",
       "invite.l1": "On the most beautiful day of our lives",
